@@ -38,7 +38,7 @@ Add `&q=medium` or `&q=low` to the link if your laptop is slow, for example `htt
 | Day/night timing, colours | `src/night/tod.js` (`todAt`) |
 | The camera move (spiral, orbits) | `src/night/Reel.jsx`, `camPose` |
 | The code that types under the video | `src/night/CodeEditor.jsx`, `SNIPS` |
-| The flowers | `public/night/daynight-atlas.png` (each flower: day image + night twin) |
+| The flowers | `public/night/daynight-atlas.webp` (each flower: day image + night twin) |
 
 ## Export it as an MP4 (optional)
 Keep `npm run dev` running, then in a second terminal:

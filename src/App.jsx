@@ -1,5 +1,6 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { useProgress } from '@react-three/drei'
 import * as THREE from 'three'
 import World from './World'
 import Overlay from './ui/Overlay'
@@ -9,6 +10,28 @@ import { ReelOverlay } from './night/Reel'
 
 // ?q=low | medium | high (default high). Lower it on laptops with integrated graphics.
 const quality = new URLSearchParams(window.location.search).get('q') || 'high'
+
+/** Shown while the atlases and the first frame load, instead of a blank screen. */
+function LoadingScreen() {
+  const { active, progress } = useProgress()
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    if (active) return
+    const id = window.setTimeout(() => setHidden(true), 500)
+    return () => window.clearTimeout(id)
+  }, [active])
+
+  if (hidden) return null
+  return (
+    <div className="loader" role="status" aria-live="polite">
+      <div className="loader__bloom">✿</div>
+      <div className="loader__title">Her Garden</div>
+      <div className="loader__track"><span style={{ width: `${Math.round(progress)}%` }} /></div>
+      <div className="loader__pct">{Math.round(progress)}%</div>
+    </div>
+  )
+}
 
 export default function App() {
   return (
@@ -28,6 +51,7 @@ export default function App() {
       </div>
       {CODE && <><style>{'html,body,#root{background:#000 !important}'}</style><CodeEditor /></>}
       {REEL ? <ReelOverlay /> : <Overlay />}
+      <LoadingScreen />
     </>
   )
 }
