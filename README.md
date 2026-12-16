@@ -30,6 +30,17 @@ Then open one of these in Chrome:
 The reel plays by itself and loops every 20 seconds.
 Add `&q=medium` or `&q=low` to the link if your laptop is slow, for example `http://localhost:5173/?reel&code&q=medium`.
 
+## Live on GitHub Pages 🌐
+Deployed from `main` by `.github/workflows/deploy.yml`:
+
+| Link | What you see |
+|---|---|
+| https://mrgautamskr.github.io/Har-Garden/?reel&code | the reel with the typing code |
+| https://mrgautamskr.github.io/Har-Garden/?reel | the full-screen reel |
+| https://mrgautamskr.github.io/Har-Garden/ | the interactive garden |
+
+In the repo, set **Settings → Pages → Source → GitHub Actions** once to enable deployment.
+
 ## Make it yours ✏️
 | What to change | Where |
 |---|---|
